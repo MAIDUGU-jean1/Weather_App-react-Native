@@ -6,4 +6,4 @@ use App\Http\Controllers\FetchController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
-Route::get('/fetch', [FetchController::class, 'fetchData']);
+Route::middleware('auth:sanctum')->get('/fetch', [FetchController::class, 'fetchData']);

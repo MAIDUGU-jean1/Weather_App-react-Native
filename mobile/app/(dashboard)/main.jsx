@@ -123,8 +123,8 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.3)',
   },
   welcome: {
-    fontSize: 22,
-    color: ORANGE,
+    fontSize: 24,
+    color: 'white',
     fontWeight: "bold",
     marginBottom: 20,
   },

@@ -15,11 +15,15 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const colorScheme = useColorScheme()
   const theme = Colors[colorScheme] ?? Colors.light
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [Success, setsuccess] = useState('')
 
   const router = useRouter()
 const handleLogin = async () => {
   try {
     console.log('Logging in with:', { email, password });
+    setLoading(true)
 
     const response = await axios.post('http://192.168.43.83:8000/api/login', {
       email,
@@ -31,6 +35,7 @@ const handleLogin = async () => {
     });
 
     const token = response.data.token;
+    setsuccess('Loagin Successfull')
 
     if (!token) {
       console.log("No token received");
@@ -44,16 +49,22 @@ const handleLogin = async () => {
   } catch (error) {
     if (error.response) {
       console.log("Login Failed:", error.response.data);
+      setError('Registration fail please try again ')
     } else {
       console.log("Error:", error.message);
+      setError('Registration fail please try again ')
+
     }
   }
+  setLoading(false)
 };
 
   return (
     <ThemedView style={styles.container}>
 
       <Text style={[styles.title]}>Login</Text>
+    {error && <Text style={{color:'red'}}>{error}</Text>}
+    {Success && <Text style={{color:'green'}}>{Success}</Text>}
 
       <ThemedInput 
         placeholder="Email"
@@ -74,7 +85,9 @@ const handleLogin = async () => {
       />
 
       <TouchableOpacity style={styles.button} onPress={handleLogin}>
-        <Text style={styles.buttonText}>Login</Text>
+        <Text style={styles.buttonText}>
+           {loading ? ' Login...' : 'Login' }
+          </Text>
       </TouchableOpacity>
 
         <ThemedText style={styles.switchText} title={true}>
@@ -89,7 +102,13 @@ const ORANGE = 'orangered';
 const styles = StyleSheet.create({
   container: { flex: 1, justifyContent: 'center', padding: 20 },
   title: { fontSize: 32, fontWeight: 'bold', color: ORANGE, marginBottom: 20, textAlign: 'center' },
-  input: { borderWidth: 1, borderColor: '#ddd', borderRadius: 8, padding: 12, marginBottom: 15 },
+  input: { 
+    borderWidth: 1, 
+    borderColor: '#b60909ff', 
+    borderRadius: 8, 
+    padding: 12, 
+    marginBottom: 15 
+  },
   button: { backgroundColor: ORANGE, padding: 15, borderRadius: 8, alignItems: 'center', marginBottom: 15 },
   buttonText: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
   switchText: { textAlign: 'center', color: '#333' },
